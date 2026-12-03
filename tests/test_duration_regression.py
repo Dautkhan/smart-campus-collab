@@ -21,6 +21,14 @@ def test_121_minutes_rejected_with_clear_message():
     )
 
 
+def test_message_uses_requested_value_not_hardcoded_121():
+    # Review follow-up (AI review T2): a message hard-coded to "121" must fail here.
+    result = check(600)
+    assert not result.available
+    assert "600 minutes requested" in result.message
+    assert "maximum is 120 minutes" in result.message
+
+
 def test_120_minutes_still_accepted():
     assert check(120).available
 
